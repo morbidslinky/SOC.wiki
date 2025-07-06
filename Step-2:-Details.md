@@ -4,12 +4,13 @@ After clicking "Next >>" button on the Setup Page, SOC will display the Details 
 ![](https://camo.githubusercontent.com/2562ba8704dc8df1e6c0e0b060ad07d3de7b2331d5eee993d362e72f29ca6f68/68747470733a2f2f73746174696364656c69766572792e6e657875736d6f64732e636f6d2f6d6f64732f313039312f696d616765732f3537312f3537312d313735313731323332342d313332333538303431392e706e67)
 
 * **Target Objective Types**: If the boxes of a detail column can be used as sideop targets, a combo box will be displayed at the top of the panel, known as the column's Objective Type. This combo box will allow the user to determine how the player must handle targets of that detail column. Unlike the vanilla game, these objective types can vary from column to column, to improve sideop variety (Ex: Rescue the prisoner and assassinate the colonel).
-  * ELIMINATE: The player must either extract or kill the targets (Ex: Eliminate the Heavy Infantry is an elimination-type sideop).
-  * RECOVERED: The player is required to extract the target. If the target dies, the mission is cancelled (Ex: Prisoner Extraction is a recovered-type sideop).
-  * KILLREQUIRED: The target must be killed. If the target is extracted, the mission is cancelled. This is a new Objective Type, not found in the vanilla game.
-  
+  * ELIMINATE: The player must either extract or kill the targets. Either way will count towards the objective. (Ex: Eliminate the Heavy Infantry is an elimination-type sideop).
+  * RECOVERED: The player is required to extract the target. If the target dies, it will count against the objective. (Ex: Prisoner Extraction is a recovered-type sideop).
+  * KILLREQUIRED: The target must be killed. If the target is extracted, it will count against the objective. This is a new Objective Type, not found in the vanilla game.
+* It should be noted that, even if these objectives are completed or failed, _the sideop is not necessarily over unless it has been scripted to end_, which is handled on the [next menu page](https://github.com/morbidslinky/SOC/wiki#step-3-scripting-page---creating-custom-scripts-for-the-sideop).
+
 There are several different types of detail boxes:
-* **New Enemies**: These boxes list new enemies (8 total) which can be spawned into the encampment for a Sideop. These boxes will only appear on the Details Page if you have selected a CP Name on the Setup Page.
+* **New Enemies**: These boxes list new 'quest' enemies (8 total) which can be spawned into the encampment for a Sideop. These boxes will only appear on the Details Page if you have selected a CP Name on the Setup Page.
   * Soldier SubType: Determines the appearance of the sideop's enemies. 
     * In Afghanistan, the user can choose between SOVIET_A and SOVIET_B. SOVIET_A are Soviet soldiers who wear mostly green and tan uniforms, whereas SOVIET_B wears black and blue uniforms. 
     * In Africa, the user can choose between the different Private Forces soldiers, PF_A, PF_B and PF_C. PF_A are CFA Soldiers, PF_B are ZRS Soldiers and PF_C are Rogue Coyote soldiers.
@@ -30,7 +31,7 @@ There are several different types of detail boxes:
   * Staff Type: Determines the Mother Base team that the soldier will be best suited for.
   * Skill: Determines the soldier's unique skill.
 
-* **Existing Enemies**: Enemies that are already patrolling the encampments can be retooled for sideops, in the same ways that New Enemies can be spawned.
+* **Existing Enemies**: Enemies that are already patrolling the encampments (specifically, the `Quest CP` that was selected on the Setup menu) can be retooled for sideops, in the same ways that New Enemies can be spawned.
   * Customize: Customizing an existing soldier will allow the user to retool the selected soldier for the sideop. The soldier will otherwise follow their normal routes with their default attributes.
 
 * **Enemy Helicopter**: A helicopter can be reserved to a sideop as of SOC 0.6.0. Like enemy soldiers, a helicopter can be assigned a route, which it will follow while the player is within the sideop active area.
@@ -111,5 +112,34 @@ There are several different types of detail boxes:
   * Model: Determines what model will spawn at the coordinates.
     * a number of preset models are included with SOC by default. The user can add new models to the Model list by going to the SOC directory and navigating to assets\ModelAssets\, where they can add .fmdl and .geom files from the game. The .geom file is not required, but recommended.
     * a number of models will spawn above or below the origin of their coordinate. The user will need to compensate by manually adjusting the Y coordinate.
+
+* **UAV Drones**: UAVs can be spawned into a sideop area to patrol and fight the player during combat alerts. The user can spawn UAVs by inputting coordinate sets into the UAV Drones Locations textbox on the Setup Page.
+  * Coordinates: Determines the initial X, Y, Z coordinates of the drone.
+  * Rotation: Determines the initial 3D space rotation of the drone. The rotation is in [Quaternion format](http://www.opengl-tutorial.org/intermediate-tutorials/tutorial-17-quaternions/).
+  * Is Target: Determines whether the drone will be a target objective for the sideop.
+    * Due to the nature of enemy UAVs, there is only one target objective type available: KILLREQUIRED.
+  * Is Docile: With this enabled, the UAV drone will be marked as friendly and disregards the player.
+  * Sneak Route: Determines the route which the helicopter will patrol during the sideop when the Command Post is not in alert.
+    * UAV routes are very rare in MGSV:TPP, to my knowledge they don't exist at all in Afghanistan or Africa. The drones can use guard routes, but this will cause them to clip through the ground. If you plan to use a UAV, you'll need to follow [create a custom route for it in FoxKit](https://mgsvmoddingwiki.github.io/Creating_a_basic_custom_route/).
+    * Also note from the [Using UAVs in Side-Ops guide](https://mgsvmoddingwiki.github.io/Using_UAVs_in_Side_Ops/#routeset), `Uavs use the edge node Move Slow, Move Normal, Move Fast and Move Very Fast. It may use a event node Wait Idle with just param0: 1 and param1: a unique number`
+  * Combat Route: Determines the route which the UAV will patrol during the alert phase.
+  * Weapon: Determines the damage of the machine gun attached to the UAV drone.
+  * Armor Rank: Determines the base health of the drone.
+
+* **Cameras**: Cameras can be (sparingly) spawned into sideops to surveil the area in front of it. The user can spawn cameras by inputting coordinate sets into the Camera Locations textbox on the Setup Page.
+  * Coordinates: Determines the initial X, Y, Z coordinates of the camera.
+  * Rotation: Determines the initial 3D space rotation of the camera. The rotation is in [Quaternion format](http://www.opengl-tutorial.org/intermediate-tutorials/tutorial-17-quaternions/).
+  * Is Target: Determines whether the camera will be a target objective for the sideop.
+    * Due to the nature of cameras, there is only one target objective type available: KILLREQUIRED.
+  * Weapon: Determines whether the camera is equipped with a gun.
+
+* **GeoTrap Shapes**: GeoTraps are a collection of invisible shapes placed on the map, mainly used for triggering scripted events when the PC or an NPC enters or exits the shape, which are particularly important for the Scripting Page, which comes after the Details Page. The user can spawn these shapes by inputting coordinate sets into the GeoTrap Locations textbox on the Setup Page. The [GeoTrap page on the Modding Wiki](https://mgsvmoddingwiki.github.io/GeoTrap/) provides this visualization:
+![](https://mgsvmoddingwiki.github.io/assets/GeoTrap%20Visual.jpg)
+  * Coordinates: Determines the X, Y, Z coordinates of the shape.
+  * Rotation: Determines 3D space rotation of the shape. The rotation is in [Quaternion format](http://www.opengl-tutorial.org/intermediate-tutorials/tutorial-17-quaternions/).
+  * Shape: Determines whether the trap will be shaped like a box or a sphere.
+  * GeoTrap: Determines which GeoTrap that the shape is associated to. One GeoTrap can be associated to many shapes to form a more complex geometry for the trap, though one shape per trap will usually get the job done.
+  * Scale: determines the X, Y, Z scale of the shape. Anecdotally, 3,3,3 is enough for the player to trigger a sphere on the ground, but note that the position of the player is tracked above the ground. A player crawling might trigger a trap that a player walking might not, for example.
+  * Only Player Can Trigger: When disabled, NPCs can also trigger this trap when stepping through it.
     
-When the user has input all of their desired changes to the Details Page, they can click the "Build" button in the bottom right to build the sideop, or "<< Back" to review the Setup Page before continuing.
+When the user has input all of their desired changes to the Details Page, they can click the "Next >>" button in the bottom right to continue to the Scripting Page, or "<< Back" to return to the Setup Page before continuing. The Details changes will be saved, either way.
