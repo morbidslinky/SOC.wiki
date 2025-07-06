@@ -1,5 +1,5 @@
 ## Building A Sideop - Adding the Sideop To The Game
-Once the Setup and Details Pages are completed and the user is ready to test the sideop in-game. It is recommended that the user save the sideop to an Xml file prior to closing SOC.
+Once the Setup and Details Pages are completed, the user is ready to test the sideop in-game. Changes to the Scripting Page is entirely optional; the default scripts are all that the sideop requires, as far as [Step 3](https://github.com/morbidslinky/SOC/wiki/Step-3:-Scripting) is concerned. It is recommended that the user save the sideop to an Xml file prior to closing SOC.
 
 1. Click the "Build" button on the Details Page to create a "Sideop_Build" folder which contains the mod files, ready to be packed for Makebite.
 2. Open Makebite, and click the ellipses button in the top-right corner.
