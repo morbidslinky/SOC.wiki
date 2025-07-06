@@ -2,6 +2,8 @@
 
 Upon opening SOC.exe, the user is met with the Setup Page. This page prompts the user to fill in a number of forms which are required for a custom sideop.
 
+![](https://camo.githubusercontent.com/7cbee506b80178a858593c5155785efd142db8fddd376e1f3443d52c16c555cb/68747470733a2f2f73746174696364656c69766572792e6e657875736d6f64732e636f6d2f6d6f64732f313039312f696d616765732f3537312f3537312d313735313731323331312d313530353931323030322e706e67)
+
 * **.FPK Filename**: This is what the sideop will be named in the gamefiles. The user should think of a name which will be unique to the sideop.
   * Examples: MorbidQuest00, MorbidQuest01, ih_sheep_quest, ih_pilot_quest, Example_QuestName
 * **Quest Number**: This quest number is how Infinite Heaven adds new sideops to the game. The quest number can range between 30103 and 39009. **Users should check which quest numbers have already been taken by other mod authors by opening the MGS_TPP directory with Infinite Heaven installed, then navigating to \mod\modules\InfQuest.lua. The user can pick any quest number they wish for testing purposes, but prior to publishing custom sideops to nexusmods, users should contact [Tinmantex](https://www.nexusmods.com/metalgearsolidvtpp/users/26892144) to reserve their quest numbers, which will then be recorded in InfQuest.lua.**
