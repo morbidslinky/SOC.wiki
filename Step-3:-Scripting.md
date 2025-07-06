@@ -131,4 +131,4 @@ Select `Play Support Radio Call` and hit `Apply >>`. For the purposes of this de
 The script should now look like this:
 ![image](https://github.com/user-attachments/assets/5d448f70-8ab2-462a-872b-a657f2b5df35)
 
-And you're ready to Build the sideop and test it out.
+### You're ready to Build the sideop and test it out. [Continue to Step 4, if you haven't already](https://github.com/morbidslinky/SOC/wiki/Step-4:-Building,-Saving,-Loading).
