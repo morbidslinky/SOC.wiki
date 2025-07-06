@@ -142,4 +142,4 @@ There are several different types of detail boxes:
   * Scale: determines the X, Y, Z scale of the shape. Anecdotally, 3,3,3 is enough for the player to trigger a sphere on the ground, but note that the position of the player is tracked above the ground. A player crawling might trigger a trap that a player walking might not, for example.
   * Only Player Can Trigger: When disabled, NPCs can also trigger this trap when stepping through it.
     
-When the user has input all of their desired changes to the Details Page, they can click the "Next >>" button in the bottom right to continue to the Scripting Page, or "<< Back" to return to the Setup Page before continuing. The Details changes will be saved, either way.
+### When the user has input all of their desired changes to the Details Page, they can click the "Next >>" button in the bottom right to continue to the Scripting Page for [Step 3](https://github.com/morbidslinky/SOC/wiki/Step-3:-Scripting), or "<< Back" to return to the Setup Page [Step 1](https://github.com/morbidslinky/SOC/wiki/Step-1:-Setup) before continuing. The Details changes will be saved, either way.
