@@ -112,23 +112,38 @@ Click on the `Always True` Precondition. Under `Template`, choose the `Check Gam
 ![image](https://github.com/user-attachments/assets/e7d00fae-90fb-4d93-9d5b-dd0b4d53f3c0)
 
 The Template Description has changed, but the template will not be updated until you press `Apply >>`. This will allow you to preview the templates without immediately changing the script. Click `Apply >>` and two choices will appear in the Choices List: `Type Check` and `Value`.
-* `Type Check` determines which types of GameObjects will fulfill the precondition. The Value Set is locked to `Type Check Functions`, since `Allow User Vars` and `Allow Literals` are both false. The values provided in the `Type Check Functions` are all embedded in the `Check GameObject Type` Scriptal Template, limiting your choices to only values that make sense in the context of the Scriptal. Select Tpp.IsSoldier:
+
+In this Scriptal, the `Type Check` determines which types of GameObjects will fulfill the precondition. The Value Set is locked to `Type Check Functions`, since `Allow User Vars` and `Allow Literals` are both false. The values provided in the `Type Check Functions` are all embedded in the `Check GameObject Type` Scriptal Template, limiting your choices to only values that make sense in the context of the Scriptal. Select Tpp.IsSoldier:
 ![image](https://github.com/user-attachments/assets/b6e64935-b072-41df-bb52-02df4dcca0f2)
 
-Click on the second option, `Value` in the Choice List, and the Choice menu will update to display the next choice:
+Click on the second Choice, `Value` in the Choice List, and the menu will update to display the Choice's details:
 ![image](https://github.com/user-attachments/assets/e3429f3b-6a31-48fe-b1fb-c7555c59fdbd)
 
-The Value Set options open up to allow for literals and variables, but to check against the arguments that were supplied by the message, you should keep this set to the `Event Default Arguments` Value set. Referring back to the InfLookup documentation, the 3rd argument from Marker.ChangeToEnable contained the GameId of the game object that was marked, so in order to check if the marked game object is a soldier, set the choice value to arg3:
+For this Choice, the Value Set options allow for literals and variables, but to check against the arguments that were supplied by the message, you should keep this set to the `Event Default Arguments` Value set. Referring back to the InfLookup documentation, the 3rd argument from Marker.ChangeToEnable contained the GameId of the game object that was marked, so in order to check if the marked game object is a soldier, set the choice value to arg3:
 ![image](https://github.com/user-attachments/assets/830adbf2-b823-4032-b751-e647ec245999)
 
 Now, only soldiers will fulfill the preconditions for this script. Click on the `Do Nothing` Operation next. There are a lot of operation templates to choose from, so finding "Play Support Radio Call" can be exhausting if the Template Category Filter is set to "All". Instead, set the category filter to "SOUND EFFECTS" to narrow down the search:
 ![image](https://github.com/user-attachments/assets/cbdc6ea7-17df-4198-a0a6-954997e72a76)
 
-Select `Play Support Radio Call` and hit `Apply >>`. For the purposes of this demo, don't worry about the `Delay Time (Seconds)` or the `Is Enqueued` Choices. Just choose any radio call from the list of values provided by the `Radio Calls`. Alternatively, you could set the `Value Set` to `String Literal` and pull one of the strings from the [Radio Identifiers documentation](https://mgsvmoddingwiki.github.io/RadioIDToEnglishVoice/) like so 
+Select `Play Support Radio Call` and hit `Apply >>`. For the purposes of this demo, don't worry about the `Delay Time (Seconds)` or the `Is Enqueued` Choices. Just choose any radio call from the list of values provided by the `Radio Calls`. Alternatively, you could set the `Value Set` to `String Literal` and pull one of the strings from the [Radio Identifiers documentation](https://mgsvmoddingwiki.github.io/RadioIDToEnglishVoice/) like so:
 ![image](https://github.com/user-attachments/assets/b8c8ac89-d610-46d4-a8cd-64da80410df2)
 > (The double-quotes are handled automatically, don't add them to the string)
 
 The script should now look like this:
 ![image](https://github.com/user-attachments/assets/5d448f70-8ab2-462a-872b-a657f2b5df35)
+And now, with "f1000_mprg0050" as the string literal, Kaz will repeat a line about finding an english-speaking soldier in the region every time a soldier is marked.
 
-### You're ready to Build the sideop and test it out. [Continue to Step 4, if you haven't already](https://github.com/morbidslinky/SOC/wiki/Step-4:-Building,-Saving,-Loading).
+## Importing and Exporting Script Sets
+
+Scripts can be reused for other sideops, and SOC comes with a number of reusable scripts that you can import directly into your sideop. By clicking on the `Quest Script Tables` node (or any non-script, non-scriptal nodes), an Import/Export menu will appear:
+![image](https://github.com/user-attachments/assets/7b0562d9-189e-47e1-81e5-a75a988d88cb)
+
+The `KazCallsAllTheTime` script from earlier is listed in the Custom Scripts, as well as all of the other variables and scripts for the sideop. Checking the box next to `KazCallsAllTheTime` will enable the option for Exporting Variables and Scripts. By default, these scripts will be saved to the `SOCassets\ScriptAssets\Script Library` folder, next to `Default.xml` (the Total_Targets variable and the 8 scripts that are loaded into a sideop by default is stored in that file).
+
+You'll also notice a `Templates` folder in the Script Library. This contains a number of out-of-the-box script sets that you can use for your sideops. For example, by clicking the `Import Variable(s) / Script(s) From Xml...` button and opening the `AutoSendHelicopterForInjuredTarget.xml`, 3 Variables and 2 Scripts will be added to the sideop:
+![image](https://github.com/user-attachments/assets/62ce8e4c-d4ba-443f-83aa-48ac736a7ba0)
+In this script, Kaz will automatically call a support helicopter when the player is close enough to the `Injured_Target_Name` game object (Hostage_0). It also replaces the radio for f1000_rtrg2180 (Kaz says "That's the Target" when marking the sideop target) with f1000_oprg0095 (a null radio dialogue), effectively muting the default radio dialogue.
+
+There are a lot of templates to choose from, and they can be configured and reconfigured to fit any sideop. They're also a good way to familiarize yourself with scripting concepts.
+
+### When you're done with your script changes, you're ready to Build the sideop and test it out. [Continue to Step 4, if you haven't already](https://github.com/morbidslinky/SOC/wiki/Step-4:-Building,-Saving,-Loading).
