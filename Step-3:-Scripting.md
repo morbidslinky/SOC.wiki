@@ -140,10 +140,10 @@ Scripts can be reused for other sideops, and SOC comes with a number of reusable
 
 The `KazCallsAllTheTime` script from earlier is listed in the Custom Scripts, as well as all of the other variables and scripts for the sideop. Checking the box next to `KazCallsAllTheTime` will enable the option for Exporting Variables and Scripts. By default, these scripts will be saved to the `SOCassets\ScriptAssets\Script Library` folder, next to `Default.xml` (the Total_Targets variable and the 8 scripts that are loaded into a sideop by default is stored in that file).
 
-You'll also notice a `Templates` folder in the Script Library. This contains a number of out-of-the-box script sets that you can use for your sideops. For example, by clicking the `Import Variable(s) / Script(s) From Xml...` button and opening the `AutoSendHelicopterForInjuredTarget.xml`, 3 Variables and 2 Scripts will be added to the sideop:
-![image](https://github.com/user-attachments/assets/62ce8e4c-d4ba-443f-83aa-48ac736a7ba0)
-In this script, Kaz will automatically call a support helicopter when the player is close enough to the `Injured_Target_Name` game object (Hostage_0). It also replaces the radio for f1000_rtrg2180 (Kaz says "That's the Target" when marking the sideop target) with f1000_oprg0095 (a null radio dialogue), effectively muting the default radio dialogue.
+You'll also notice a `Templates` folder in the Script Library. This contains a number of out-of-the-box script sets that you can use for your sideops. For example, by clicking the `Import Variable(s) / Script(s) From Xml...` button and opening the `AutoSendHelicopterForInjuredTarget.xml`, 2 Variables and 2 Scripts will be added to the sideop:
+<img width="1524" height="772" alt="image" src="https://github.com/user-attachments/assets/e0eb6a56-6d9c-497a-b3b6-eff6e3a2eb0a" />
+In this script, Kaz will automatically call a support helicopter when the player is close enough to the `Injured_Target_Name` game object (Hostage_0). It also disables Kaz's "That's The Target" default radio dialogue that plays on marking the first sideop target.
 
-There are a lot of templates to choose from, and they can be configured and reconfigured to fit any sideop. They're also a good way to familiarize yourself with scripting concepts.
+There are a lot of templates to choose from, and they can be configured and reconfigured to fit most sideops. They're also a good way to familiarize yourself with sideop scripting concepts, like looping and daisy-chaining. You can also load the sideop examples to see their underlying scripts.
 
 ### When you're done with your script changes, you're ready to Build the sideop and test it out. [Continue to Step 4, if you haven't already](https://github.com/morbidslinky/SOC/wiki/Step-4:-Building,-Saving,-Loading).
